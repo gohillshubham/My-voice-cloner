@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-studio-bg: #0E0F12;
+  --color-studio-surface: #16181D;
+  --color-studio-elevated: #1D2028;
+  --color-studio-border: #262A33;
+  --color-studio-border-strong: #343946;
+  --color-studio-text: #F3F4F6;
+  --color-studio-muted: #9CA3AF;
+  --color-studio-subtle: #6B7280;
+  --color-studio-amber: #F59E0B;
+  --color-studio-amber-hover: #D97706;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0E0F12;
+    color: #F3F4F6;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Custom studio range faders (layered over custom track + sweet-spot indicator) */
+input[type="range"].studio-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 20px;
+  margin: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-fader::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 3px;
+  background: #F59E0B;
+  border: 1px solid #FDE68A;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: #FBBF24;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+}
+
+input[type="range"].studio-fader:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+input[type="range"].studio-fader::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+}
+
+input[type="range"].studio-fader::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: #F59E0B;
+  border: 1px solid #FDE68A;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+}
+
+/* Official-style Sign in with Google button */
+.gsi-material-button {
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: #FFFFFF;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #1F1F1F;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 18px;
+  position: relative;
+  text-align: center;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 4px 1px rgba(0, 0, 0, 0.2);
+  background-color: #F8FAFC;
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E0F12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262A33;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #343946;
+}

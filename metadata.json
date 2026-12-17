@@ -1,0 +1,6 @@
+{
+  "name": "Chatterbox Voice Studio",
+  "description": "Zero-shot voice cloning, voice-to-voice conversion, and open-source Faster-Whisper transcription workstation powered by Google Colab GPU and Google Drive storage.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
