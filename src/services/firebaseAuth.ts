@@ -4,22 +4,41 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   onAuthStateChanged,
+  type Auth,
   type User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
 
 export const SCOPES = ['https://www.googleapis.com/auth/drive'];
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const env = import.meta.env as Record<string, string | undefined>;
 
-const provider = new GoogleAuthProvider();
-for (const scope of SCOPES) {
-  provider.addScope(scope);
+const firebaseConfig = {
+  apiKey: (env.VITE_FIREBASE_API_KEY || '').trim(),
+  authDomain: (env.VITE_FIREBASE_AUTH_DOMAIN || '').trim(),
+  projectId: (env.VITE_FIREBASE_PROJECT_ID || '').trim(),
+  storageBucket: (env.VITE_FIREBASE_STORAGE_BUCKET || '').trim(),
+  messagingSenderId: (env.VITE_FIREBASE_MESSAGING_SENDER_ID || '').trim(),
+  appId: (env.VITE_FIREBASE_APP_ID || '').trim(),
+};
+
+export const isFirebaseOAuthConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId,
+);
+
+let auth: Auth | null = null;
+let provider: GoogleAuthProvider | null = null;
+
+if (isFirebaseOAuthConfigured) {
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  provider = new GoogleAuthProvider();
+  for (const scope of SCOPES) {
+    provider.addScope(scope);
+  }
+  provider.setCustomParameters({
+    prompt: 'select_account',
+  });
 }
-provider.setCustomParameters({
-  prompt: 'select_account',
-});
 
 let isSigningIn = false;
 let cachedAccessToken: string | null = null;
@@ -28,6 +47,11 @@ export const initAuth = (
   onAuthSuccess?: (user: User, token: string) => void,
   onAuthFailure?: () => void,
 ) => {
+  if (!auth) {
+    onAuthFailure?.();
+    return () => {};
+  }
+
   return onAuthStateChanged(auth, (user: User | null) => {
     if (user) {
       if (cachedAccessToken) {
@@ -44,6 +68,12 @@ export const initAuth = (
 };
 
 export const googleSignIn = async (): Promise<{ user: User; accessToken: string } | null> => {
+  if (!auth || !provider) {
+    throw new Error(
+      'Direct Google Drive OAuth is not configured in .env. Use the free Colab-Mounted Drive option instead (zero billing setup).',
+    );
+  }
+
   try {
     isSigningIn = true;
     const result = await signInWithPopup(auth, provider);
@@ -67,5 +97,7 @@ export const clearAccessToken = () => {
 
 export const logout = async () => {
   cachedAccessToken = null;
-  await auth.signOut();
+  if (auth) {
+    await auth.signOut();
+  }
 };

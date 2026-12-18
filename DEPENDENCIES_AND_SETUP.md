@@ -159,8 +159,7 @@ python3 -m pip install -q --force-reinstall torch torchaudio --index-url https:/
 See `.env.example`:
 
 - `APP_URL` — Public URL of the web app (optional locally; defaults to `http://localhost:3000`).
-- `GEMINI_API_KEY` — Unused by this application (retained only from the base template; leave unset).
-- `firebase-applet-config.json` — Optional client-side Firebase OAuth config if using direct Google Drive API Sign-In instead of zero-billing **Colab-Mounted Drive** mode.
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` — Optional client-side Firebase OAuth settings, only needed if using direct Google Drive API Sign-In instead of zero-billing **Colab-Mounted Drive** mode. Never commit live keys to Git (`firebase-applet-config.json` and `.env` are gitignored).
 
 ---
 
